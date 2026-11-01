@@ -1,79 +1,142 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 Not Found - meitetu's site</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    /* 404ページ専用のちょい足しスタイル */
-    .not-found-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 60vh;
-      text-align: center;
-      animation: fadeIn 0.3s ease;
-    }
-    .not-found-code {
-      font-size: 8rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 1rem;
-      letter-spacing: -0.05em;
-    }
-    .not-found-title {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-    }
-    .not-found-desc {
-      color: var(--text-sub);
-      font-size: 1rem;
-      margin-bottom: 2.5rem;
-      line-height: 1.6;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>404 Not Found - めいのーど's site</title>
+<meta name="theme-color" content="#fff8f8" id="metaThemeColor" />
+
+<link rel="icon" type="image/png" href="1790004346937.png" />
+<link rel="apple-touch-icon" href="1790004346937.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('meinode_theme');
+      var dark = saved ? saved === 'dark'
+                       : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+  .notfound {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    max-width: 560px;
+    margin: 6vh auto;
+    padding: 44px 32px;
+    border-radius: var(--md-sys-shape-4xl);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: color-mix(in srgb, var(--md-sys-color-surface-container-low) 86%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+    box-shadow: 0 22px 56px color-mix(in srgb, var(--md-sys-color-shadow) 20%, transparent);
+    animation: panel-in var(--md-sys-motion-dur-long) var(--md-sys-motion-emphasized-decelerate) both;
+  }
+
+  .notfound__icon {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--md-sys-shape-2xl);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+  .notfound__icon .icon { width: 32px; height: 32px; }
+
+  .notfound__code {
+    font-family: var(--font-brand);
+    font-size: clamp(4.5rem, 18vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    background: linear-gradient(100deg,
+      var(--md-sys-color-primary) 5%,
+      var(--md-sys-color-secondary) 48%,
+      var(--md-sys-color-tertiary) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .notfound__title {
+    margin: 0;
+    font-family: var(--font-brand);
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .notfound__text {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .notfound .actions { justify-content: center; margin-top: 12px; }
+</style>
 </head>
+
 <body>
 
-  <!-- ヘッダー (タブなしのシンプル版) -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="site-logo" href="index.html">meitetu</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え" onclick="toggleTheme()" style="margin-left: auto;">
-        <span class="theme-toggle-track">
-          <span class="theme-toggle-thumb"></span>
-        </span>
-        <span class="theme-toggle-icon" id="themeIcon">🌙</span>
-      </button>
+<div class="bg-media" aria-hidden="true"></div>
+<div class="bg-scrim" aria-hidden="true"></div>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41-.38-.39-1.02-.39-1.41 0zM7.05 18.36l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41-.39-.38-1.03-.38-1.41 0z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol>
+  <symbol id="i-search-off" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+</svg>
+
+<header class="app-bar" id="appBar">
+  <div class="app-bar__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true"><img src="1790004346937.png" alt="" /></span>
+      <span class="brand__text">めいのーど</span>
+    </a>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="テーマを切り替える" style="margin-left: auto;">
+      <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="notfound">
+    <span class="notfound__icon"><svg class="icon" aria-hidden="true"><use href="#i-search-off"/></svg></span>
+    <div class="notfound__code">404</div>
+    <h1 class="notfound__title">Page Not Found</h1>
+    <p class="notfound__text" id="errorMsg"></p>
+    <div class="actions">
+      <a class="btn btn--filled" href="index.html">
+        <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>ホームに戻る
+      </a>
     </div>
-  </header>
+  </div>
+</main>
 
-  <main class="main-content">
-    <div class="not-found-container">
-      <div class="not-found-code">404</div>
-      <h1 class="not-found-title">Page Not Found</h1>
-      <p class="not-found-desc" id="errorMsg">
-        <!-- JSでランダムな煽り文句が入ります -->
-      </p>
-      <a href="index.html" class="btn btn-primary">ホームに戻る</a>
-    </div>
-  </main>
+<footer class="site-footer">
+  <p>© 2026 めいのーど. All rights reserved.</p>
+</footer>
 
-  <footer class="site-footer">
-    <p>© 2026 meitetu. All rights reserved.</p>
-  </footer>
-
-  <script src="script.js"></script>
-  <script>
-    // メスガキ煽り構文ガチャ
-    const msgs = [
+<script src="script.js"></script>
+<script>
+  (function () {
+    var msgs = [
       "お探しのページは見つかりませんでした。<br>……ていうか、このサイトでURL間違える要素あります？ざぁ〜こ♡",
       "指定されたURLは存在しないようです。<br>……ふふっ、こんなシンプルなサイトで迷子になるとか、よわよわですね♡",
       "404 Not Found。こちらのページは存在いたしません。<br>……URLもまともに打てないなんて、なんだか可愛いですね♡",
@@ -81,6 +144,7 @@
       "お探しのページは見つかりませんでした。お手数ですがホームへお戻りください。<br>……ほら、早く下のボタン押して戻りなよ♡"
     ];
     document.getElementById('errorMsg').innerHTML = msgs[Math.floor(Math.random() * msgs.length)];
-  </script>
+  })();
+</script>
 </body>
 </html>

@@ -1,154 +1,296 @@
-// ===== テーマ管理 (Tailwind Dark Mode 対応) =====
-function applyTheme(theme, animate) {
-  const html = document.documentElement;
-  const icon = document.getElementById('themeIcon');
+/* =====================================================================
+   めいのーど's site — Material 3 Expressive
+   theme / tabs / ripple / dialog / app bar
+   ===================================================================== */
+(function () {
+  'use strict';
 
-  if (theme === 'dark') {
-    html.classList.add('dark');
-  } else {
-    html.classList.remove('dark');
+  var THEME_KEY = 'meinode_theme';
+  var TABS = ['home', 'profile', 'gadget', 'links'];
+  var META_COLOR = { light: '#fff8f8', dark: '#191114' };
+
+  var root = document.documentElement;
+  var metaColor = document.getElementById('metaThemeColor');
+  var metaDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  /* ------------------------------------------------
+     テーマ
+     ------------------------------------------------ */
+  function currentTheme() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
-  if (icon) {
-    if (animate) {
-      icon.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s';
-      icon.style.transform = 'rotate(180deg) scale(0.5)';
-      icon.style.opacity = '0';
-      
-      setTimeout(() => {
-        icon.textContent = theme === 'dark' ? '☀️' : '🌙';
-        icon.style.transform = 'rotate(0deg) scale(1)';
-        icon.style.opacity = '1';
-      }, 200);
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
     } else {
-      icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      root.removeAttribute('data-theme');
+    }
+    if (metaColor) metaColor.setAttribute('content', META_COLOR[theme]);
+
+    var toggle = document.getElementById('themeToggle');
+    if (toggle) {
+      toggle.setAttribute('aria-label', theme === 'dark'
+        ? 'ライトテーマに切り替える'
+        : 'ダークテーマに切り替える');
     }
   }
-}
 
-function toggleTheme() {
-  const isDark = document.documentElement.classList.contains('dark');
-  const next = isDark ? 'light' : 'dark';
-  localStorage.setItem('meitetu_theme', next);
-  applyTheme(next, true);
-}
+  function toggleTheme() {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  }
 
-// ===== タブ切り替え =====
-function switchTab(name) {
-  // パネルの表示/非表示
-  document.querySelectorAll('.tab-panel').forEach(p => {
-    p.classList.add('hidden');
-  });
-  const activePanel = document.getElementById('panel-' + name);
-  if (activePanel) activePanel.classList.remove('hidden');
+  window.toggleTheme = toggleTheme;
 
-  // タブボタンの状態
-  document.querySelectorAll('.m3-tab').forEach(b => {
-    b.classList.remove('active');
-  });
-  const activeTab = document.getElementById('tab-' + name);
-  if (activeTab) activeTab.classList.add('active');
+  /* ------------------------------------------------
+     タブ きりかえ
+     ------------------------------------------------ */
+  var currentTab = 'home';
 
-  // スクロールトップ
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  
-  // URLハッシュの更新（履歴に残さない）
-  history.replaceState(null, null, '#' + name);
-}
+  function switchTab(name, options) {
+    if (TABS.indexOf(name) === -1) name = 'home';
+    var opts = options || {};
+    var changed = name !== currentTab;
+    currentTab = name;
 
-// ===== 外部リンク警告モーダル =====
-function initExtLinks() {
-  document.querySelectorAll('a').forEach(a => {
-    const href = a.getAttribute('href');
-    if (!href) return;
+    document.querySelectorAll('.panel').forEach(function (panel) {
+      var active = panel.id === 'panel-' + name;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
 
-    const isExternal = a.hostname && a.hostname !== window.location.hostname;
-    const isNotHash = !href.startsWith('#');
-    const isNotTelMail = !href.startsWith('tel:') && !href.startsWith('mailto:');
+    document.querySelectorAll('.segment').forEach(function (seg) {
+      var active = seg.dataset.tab === name;
+      seg.classList.toggle('is-selected', active);
+      seg.setAttribute('aria-selected', active ? 'true' : 'false');
+      seg.tabIndex = active ? 0 : -1;
+    });
 
-    if (isExternal && isNotHash && isNotTelMail) {
-      a.addEventListener('click', function(e) {
-        e.preventDefault();
-        openExtModal(href);
+    document.querySelectorAll('.nav-bar__item').forEach(function (item) {
+      item.classList.toggle('is-active', item.dataset.tab === name);
+    });
+
+    if (location.hash !== '#' + name) {
+      try { history.replaceState(null, '', '#' + name); } catch (e) {}
+    }
+
+    if (changed || opts.force) {
+      window.scrollTo({ top: 0, behavior: opts.instant ? 'auto' : 'smooth' });
+    }
+  }
+
+  window.switchTab = switchTab;
+
+  /* ------------------------------------------------
+     リップル (M3 の 波紋)
+     ------------------------------------------------ */
+  var RIPPLE_TARGETS = '.btn, .segment, .icon-button, .fab, .nav-bar__item, .card--interactive, .tile';
+
+  function attachRipple(el) {
+    el.addEventListener('pointerdown', function (event) {
+      if (event.button !== 0 && event.pointerType === 'mouse') return;
+      var rect = el.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 2.2;
+      var ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.width = size + 'px';
+      ripple.style.height = size + 'px';
+      ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+      el.appendChild(ripple);
+      ripple.addEventListener('animationend', function () { ripple.remove(); });
+    });
+  }
+
+  function initRipples() {
+    document.querySelectorAll(RIPPLE_TARGETS).forEach(attachRipple);
+  }
+
+  /* ------------------------------------------------
+     スクロール: アプリ バー の 影 と FAB
+     ------------------------------------------------ */
+  function initScroll() {
+    var fab = document.getElementById('fabTop');
+    var ticking = false;
+
+    function update() {
+      var y = window.scrollY || window.pageYOffset;
+      root.classList.toggle('is-scrolled', y > 8);
+      if (fab) fab.classList.toggle('is-visible', y > 620);
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+
+    if (fab) {
+      fab.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      attachRipple(fab);
+    }
+
+    update();
+  }
+
+  /* ------------------------------------------------
+     外部リンク ダイアログ
+     ------------------------------------------------ */
+  var extModal = document.getElementById('extLinkModal');
+  var lastTrigger = null;
+
+  function openExtModal(url, trigger) {
+    if (!extModal) {
+      if (window.confirm('外部サイトへ移動します:\n' + url + '\nよろしいですか？')) {
+        window.open(url, '_blank', 'noopener');
+      }
+      return;
+    }
+
+    var urlSpan = document.getElementById('extLinkUrl');
+    var confirmBtn = document.getElementById('extLinkConfirmBtn');
+    var dialog = extModal.querySelector('.dialog');
+
+    if (urlSpan) {
+      try { urlSpan.textContent = new URL(url).hostname; }
+      catch (e) { urlSpan.textContent = url; }
+    }
+    if (confirmBtn) confirmBtn.setAttribute('href', url);
+
+    lastTrigger = trigger || null;
+    extModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (dialog) dialog.focus();
+  }
+
+  function closeExtModal() {
+    if (!extModal || extModal.hidden) return;
+    extModal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    lastTrigger = null;
+  }
+
+  window.openExtModal = openExtModal;
+  window.closeExtModal = closeExtModal;
+
+  function isExternal(anchor) {
+    if (!anchor.href) return false;
+    if (!/^https?:$/.test(anchor.protocol)) return false;
+    if (anchor.target !== '_blank') return false;
+    if (anchor.closest('#extLinkModal')) return false;
+    return anchor.hostname !== window.location.hostname;
+  }
+
+  function initLinks() {
+    document.querySelectorAll('a[href]').forEach(function (anchor) {
+      if (!isExternal(anchor)) return;
+      anchor.addEventListener('click', function (event) {
+        event.preventDefault();
+        openExtModal(anchor.href, anchor);
+      });
+    });
+
+    if (extModal) {
+      extModal.addEventListener('click', function (event) {
+        if (event.target === extModal) closeExtModal();
       });
     }
-  });
-}
 
-function openExtModal(url) {
-  const modal = document.getElementById('extLinkModal');
-  const content = document.getElementById('extModalContent');
-  const urlSpan = document.getElementById('extLinkUrl');
-  const confirmBtn = document.getElementById('extLinkConfirmBtn');
-  
-  if (modal && urlSpan && confirmBtn) {
-    try {
-      urlSpan.textContent = new URL(url).hostname;
-    } catch(e) {
-      urlSpan.textContent = url;
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeExtModal();
+    });
+  }
+
+  /* ------------------------------------------------
+     カウンター が よみこめない とき
+     ------------------------------------------------ */
+  function initCounter() {
+    var img = document.querySelector('.counter img');
+    if (!img) return;
+    function fallback() {
+      var box = img.closest('.counter');
+      if (box) box.classList.add('is-empty');
     }
-    confirmBtn.href = url;
-    
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    setTimeout(() => {
-      content.classList.remove('scale-95');
-      content.classList.add('scale-100');
-    }, 10);
-  } else {
-    if(confirm('外部サイトへ移動します: \n' + url + '\nよろしいですか？')) {
-      window.open(url, '_blank', 'noopener');
+    img.addEventListener('error', fallback);
+    if (img.complete && img.naturalWidth === 0) fallback();
+  }
+
+  /* ------------------------------------------------
+     キーボード (tablist)
+     ------------------------------------------------ */
+  function initKeyboard() {
+    var segmented = document.querySelector('.segmented');
+    if (!segmented) return;
+
+    segmented.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      var segments = Array.prototype.slice.call(segmented.querySelectorAll('.segment'));
+      var index = segments.indexOf(document.activeElement);
+      if (index === -1) return;
+      event.preventDefault();
+
+      var step = event.key === 'ArrowRight' ? 1 : -1;
+      var next = segments[(index + step + segments.length) % segments.length];
+      next.focus();
+      switchTab(next.dataset.tab);
+    });
+  }
+
+  /* ------------------------------------------------
+     せっしょく りんく
+     ------------------------------------------------ */
+  function initTabTriggers() {
+    document.querySelectorAll('[data-tab]').forEach(function (el) {
+      if (el.classList.contains('segment') || el.classList.contains('nav-bar__item')) return;
+      el.addEventListener('click', function (event) {
+        if (el.tagName === 'A') event.preventDefault();
+        switchTab(el.dataset.tab);
+      });
+    });
+
+    document.querySelectorAll('.segment, .nav-bar__item').forEach(function (el) {
+      el.addEventListener('click', function () { switchTab(el.dataset.tab); });
+    });
+  }
+
+  /* ------------------------------------------------
+     しょきか
+     ------------------------------------------------ */
+  function init() {
+    applyTheme(currentTheme());
+
+    metaDark.addEventListener('change', function (event) {
+      var saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      if (!saved) applyTheme(event.matches ? 'dark' : 'light');
+    });
+
+    var toggle = document.getElementById('themeToggle');
+    if (toggle) toggle.addEventListener('click', toggleTheme);
+
+    initTabTriggers();
+    initRipples();
+    initScroll();
+    initLinks();
+    initCounter();
+    initKeyboard();
+
+    var hash = location.hash.replace('#', '');
+    if (document.querySelector('.panel')) {
+      switchTab(TABS.indexOf(hash) !== -1 ? hash : 'home', { instant: true, force: false });
     }
   }
-}
 
-function closeExtModal() {
-  const modal = document.getElementById('extLinkModal');
-  const content = document.getElementById('extModalContent');
-  if (modal && content) {
-    content.classList.remove('scale-100');
-    content.classList.add('scale-95');
-    setTimeout(() => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }, 200);
-  }
-}
-
-// ===== モバイルメニュー =====
-function toggleMenu() {
-  const menu = document.getElementById('mobileMenu');
-  if (menu.classList.contains('hidden')) {
-    menu.classList.remove('hidden');
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    menu.classList.add('hidden');
-  }
-}
-
-// ===== 初期化 =====
-(function init() {
-  // テーマの初期設定
-  const saved = localStorage.getItem('meitetu_theme');
-  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  const prefer = mediaQuery.matches ? 'dark' : 'light';
-  applyTheme(saved || prefer, false);
-
-  // OSのテーマ変更をリアルタイム監視
-  mediaQuery.addEventListener('change', (e) => {
-    if (!localStorage.getItem('meitetu_theme')) {
-      applyTheme(e.matches ? 'dark' : 'light', true);
-    }
-  });
-
-  // 外部リンクのフックを初期化
-  initExtLinks();
-
-  // URLハッシュ対応
-  const hash = location.hash.replace('#', '');
-  const validTabs = ['home', 'profile', 'gadget', 'links'];
-  if (validTabs.includes(hash)) {
-    switchTab(hash);
-  } else {
-    switchTab('home');
+    init();
   }
 })();
