@@ -1,0 +1,24 @@
+# リンク集設定ファイル
+# このファイルを編集して保存するだけでサイトに反映されます。
+# - name: 表示名（必須）
+# - url:  リンク先URL（必須 / http:// の場合は自動で注意バッジを表示）
+# - desc: 説明文（省略可）
+
+- name: はるさん
+  url: https://spring-server.com/
+  desc: なんかすごい人
+
+- name: さーふぉっくす
+  url: https://きつね.jp/
+  desc: 便利なツールとか
+
+- name: Syokathu
+  url: https://syokathu.cloudfree.jp/ssite/
+  desc: 親友
+
+- name: ramune
+  url: http://ramuneserver.net/
+  desc: こいつのサイト今の時代にhttpなんだけど
+
+- name: n0rdb4hnh0f
+  url: https://n0rdb4hnh0f.com/

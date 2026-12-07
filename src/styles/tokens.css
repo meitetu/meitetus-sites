@@ -1,0 +1,206 @@
+/* =====================================================================
+   Material 3 Expressive × Universal Design Tokens — めいのーど's site
+   - UD Font: BIZ UDPGothic + Plus Jakarta Sans + JetBrains Mono
+   - M3 Expressive Tonal Surfaces, Expressive Shapes & Spring Motion
+   - CUD & WCAG 2.2 AA / AAA High-Contrast Mode
+   ===================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Typography (UD Font First) */
+  --font-sans: "BIZ UDPGothic", "Plus Jakarta Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "BIZ UDPGothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ud-font-scale: 1;
+
+  /* M3 Expressive Tonal Palette — Light (Sakura Berry × Wisteria × Lantern Teal, WCAG AA+) */
+  --md-primary: #a80059;
+  --md-primary-hover: #860047;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffd8e6;
+  --md-on-primary-container: #3e001d;
+
+  --md-secondary: #62477a;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #eedcff;
+  --md-on-secondary-container: #24103a;
+
+  --md-tertiary: #00686d;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #a8f1f6;
+  --md-on-tertiary-container: #002022;
+
+  --md-warning: #9a3412;
+  --md-warning-container: #ffedd5;
+  --md-on-warning-container: #6c220a;
+  --md-warning-border: #ea580c;
+
+  /* M3 Surface Container Hierarchy */
+  --md-surface: #fff7f9;
+  --md-on-surface: #21191c;
+  --md-on-surface-variant: #4f4247;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: rgba(254, 241, 245, 0.90);
+  --md-surface-container: rgba(249, 232, 238, 0.92);
+  --md-surface-container-high: #f3e2e8;
+  --md-surface-container-highest: #ecd9e0;
+  --md-outline: #7c6b71;
+  --md-outline-variant: rgba(124, 107, 113, 0.28);
+
+  --color-bg: var(--md-surface);
+  --color-text: var(--md-on-surface);
+  --color-focus-ring: var(--md-primary);
+  --color-focus-halo: #ffffff;
+
+  /* M3 Expressive Shape Scale (大きく丸みのある造形) */
+  --shape-sm: 12px;
+  --shape-md: 16px;
+  --shape-lg: 20px;
+  --shape-xl: 24px;
+  --shape-2xl: 28px;
+  --shape-3xl: 32px;
+  --shape-4xl: 38px;
+  --shape-full: 9999px;
+
+  /* M3 Expressive Spring Motion */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring-soft: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --dur-short: 180ms;
+  --dur-med: 320ms;
+  --dur-long: 500ms;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 14px rgba(33, 25, 28, 0.07);
+  --shadow-md: 0 14px 36px rgba(33, 25, 28, 0.11);
+  --shadow-lg: 0 24px 58px rgba(33, 25, 28, 0.16);
+
+  --shell-max: 1080px;
+  --appbar-h: 74px;
+
+  /* Background Image */
+  --bg-blur: 8px;
+  --bg-opacity: 0.30;
+  --bg-scrim-top: rgba(255, 247, 249, 0.72);
+  --bg-scrim-mid: rgba(255, 247, 249, 0.54);
+  --bg-scrim-bot: rgba(255, 247, 249, 0.84);
+}
+
+/* Dark Theme */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --md-primary: #ff99cc;
+  --md-primary-hover: #ffb3d9;
+  --md-on-primary: #4f0026;
+  --md-primary-container: #7c003f;
+  --md-on-primary-container: #ffd8e6;
+
+  --md-secondary: #d7b9f5;
+  --md-on-secondary: #341d4b;
+  --md-secondary-container: #4b3263;
+  --md-on-secondary-container: #eedcff;
+
+  --md-tertiary: #7ce2e8;
+  --md-on-tertiary: #00373a;
+  --md-tertiary-container: #004f53;
+  --md-on-tertiary-container: #a8f1f6;
+
+  --md-warning: #fdba74;
+  --md-warning-container: #4a200d;
+  --md-on-warning-container: #ffedd5;
+  --md-warning-border: #fb923c;
+
+  --md-surface: #181115;
+  --md-on-surface: #f4e6eb;
+  --md-on-surface-variant: #d5c2c9;
+  --md-surface-container-lowest: #120c0f;
+  --md-surface-container-low: rgba(34, 25, 30, 0.88);
+  --md-surface-container: rgba(41, 31, 36, 0.90);
+  --md-surface-container-high: #35292f;
+  --md-surface-container-highest: #42343b;
+  --md-outline: #a38f96;
+  --md-outline-variant: rgba(213, 194, 201, 0.22);
+
+  --color-focus-ring: var(--md-primary);
+  --color-focus-halo: #181115;
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.46);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.60);
+
+  --bg-opacity: 0.34;
+  --bg-scrim-top: rgba(24, 17, 21, 0.68);
+  --bg-scrim-mid: rgba(24, 17, 21, 0.50);
+  --bg-scrim-bot: rgba(24, 17, 21, 0.84);
+}
+
+/* UD High-Contrast Mode (Light — WCAG AAA) */
+html[data-contrast="high"] {
+  --md-primary: #7d0041;
+  --md-primary-hover: #59002e;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffd4e7;
+  --md-on-primary-container: #330019;
+
+  --md-secondary: #3b1d5e;
+  --md-secondary-container: #e8d8ff;
+  --md-on-secondary-container: #1d0933;
+
+  --md-tertiary: #004c50;
+  --md-tertiary-container: #c7f2f5;
+  --md-on-tertiary-container: #002326;
+
+  --md-surface: #ffffff;
+  --md-on-surface: #000000;
+  --md-on-surface-variant: #1e181b;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #ffffff;
+  --md-surface-container: #f5eff2;
+  --md-surface-container-high: #eee6ea;
+  --md-surface-container-highest: #e4d9de;
+  --md-outline: #000000;
+  --md-outline-variant: #1e181b;
+
+  --color-focus-ring: #000000;
+  --color-focus-halo: #ffea00;
+  --bg-opacity: 0;
+}
+
+/* UD High-Contrast Mode (Dark — WCAG AAA) */
+html[data-theme="dark"][data-contrast="high"] {
+  --md-primary: #ffb3da;
+  --md-primary-hover: #ffd4ea;
+  --md-on-primary: #000000;
+  --md-primary-container: #54002b;
+  --md-on-primary-container: #ffffff;
+
+  --md-secondary: #e4ceff;
+  --md-secondary-container: #2e174a;
+  --md-on-secondary-container: #ffffff;
+
+  --md-tertiary: #96f2f7;
+  --md-tertiary-container: #003a3d;
+  --md-on-tertiary-container: #ffffff;
+
+  --md-surface: #000000;
+  --md-on-surface: #ffffff;
+  --md-on-surface-variant: #f0e6ec;
+  --md-surface-container-lowest: #0a080a;
+  --md-surface-container-low: #0f0c0f;
+  --md-surface-container: #1a151a;
+  --md-surface-container-high: #261f26;
+  --md-surface-container-highest: #332a33;
+  --md-outline: #ffffff;
+  --md-outline-variant: #ded2da;
+
+  --color-focus-ring: #ffea00;
+  --color-focus-halo: #000000;
+  --bg-opacity: 0;
+}
+
+/* UD Font Size Steps */
+html[data-font-size="large"] { --ud-font-scale: 1.125; }
+html[data-font-size="xlarge"] { --ud-font-scale: 1.25; }
