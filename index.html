@@ -24,28 +24,15 @@
         var fs = localStorage.getItem('meinode_ud_font_size');
         if (fs && fs !== 'standard') r.setAttribute('data-font-size', fs);
         if (localStorage.getItem('meinode_ud_contrast') === 'high') r.setAttribute('data-contrast', 'high');
-        var reduced = localStorage.getItem('meinode_ud_motion') === 'reduced' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (localStorage.getItem('meinode_ud_motion') === 'reduced') r.setAttribute('data-motion', 'reduced');
-        if (!reduced) r.classList.add('is-entering');
       } catch (e) {}
     })();
   </script>
 </head>
 <body>
-  <!-- 入場アニメーション (動きを控える設定時は自動スキップ) -->
-  <div class="intro-overlay" id="introOverlay" aria-hidden="true">
-    <div class="intro-card">
-      <div class="intro-avatar"><img src="/images/avatar.png" alt="" /></div>
-      <p class="intro-title">めいのーど's site</p>
-      <div class="intro-bar"><span class="intro-bar__fill"></span></div>
-    </div>
-  </div>
-
   <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
   <div id="udLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <div class="bg-media" aria-hidden="true"></div>
-  <div class="bg-scrim" aria-hidden="true"></div>
 
   <!-- SVGアイコンスプライト -->
   <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">

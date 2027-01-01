@@ -6,7 +6,6 @@ export const siteData = {
     siteTitle: "めいのーど's site",
     description: 'めいのーどの個人サイト。プロフィール、ガジェット、リンクなど。',
     avatar: '/images/avatar.png',
-    bgImage: '/images/bg-vrchat.png',
     copyright: '© 2026 めいのーど. All rights reserved.'
   },
 

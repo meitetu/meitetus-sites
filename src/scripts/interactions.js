@@ -29,7 +29,7 @@ export function initInteractions() {
 
     if (location.hash !== `#${target}`) {
       try {
-        history.replaceState(null, '', `#${target}`);
+        history[options.instant ? 'replaceState' : 'pushState'](null, '', `#${target}`);
       } catch {
         // ignore
       }
@@ -174,32 +174,6 @@ export function initInteractions() {
   onScroll();
 
 
-  // サイト入場アニメーション（動きを控える設定時は即座に完了）
-  const intro = document.getElementById('introOverlay');
-  const root = document.documentElement;
-  const reducedMotion =
-    root.getAttribute('data-motion') === 'reduced' ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const finishIntro = () => {
-    root.classList.remove('is-entering');
-    root.classList.add('is-entered');
-    if (intro) {
-      intro.classList.add('is-leaving');
-      setTimeout(() => {
-        intro.hidden = true;
-      }, 450);
-    }
-  };
-
-  if (!intro || reducedMotion) {
-    root.classList.remove('is-entering');
-    if (intro) intro.hidden = true;
-  } else {
-    setTimeout(finishIntro, 720);
-  }
-
-
   // Material 3 Expressive リップル（動きを控える設定時はスキップ）
   document.addEventListener('pointerdown', (e) => {
     const rootEl = document.documentElement;
@@ -222,6 +196,11 @@ export function initInteractions() {
     r.style.top = `${e.clientY - rect.top - size / 2}px`;
     target.appendChild(r);
     r.addEventListener('animationend', () => r.remove());
+  });
+
+  window.addEventListener('hashchange', () => {
+    const name = location.hash.slice(1);
+    if (TABS.includes(name)) switchTab(name, { instant: true });
   });
 
   // 初期ハッシュタブ反映

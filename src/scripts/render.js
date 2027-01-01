@@ -16,8 +16,8 @@ function renderHome() {
   const { hero } = siteData;
   const quickCards = hero.quickCards
     .map(
-      (c, i) => `
-      <button class="card card--interactive reveal-item" style="--reveal-delay: ${220 + i * 85}ms" type="button" data-tab="${esc(c.tab)}">
+      (c) => `
+      <button class="card card--interactive" type="button" data-tab="${esc(c.tab)}">
         <span class="card__icon card__icon--${esc(c.tone)}">${iconSvg(c.icon)}</span>
         <span class="card__title">${esc(c.title)}</span>
         <span class="card__desc">${esc(c.desc)}</span>
@@ -27,29 +27,24 @@ function renderHome() {
     .join('');
 
   return `
-    <section class="hero reveal-item" style="--reveal-delay: 60ms" aria-label="紹介と訪問者カウンター">
+    <section class="hero" aria-label="自己紹介">
       <div class="hero__main">
         <span class="eyebrow">${iconSvg('spark')}${esc(hero.eyebrow)}</span>
         <h1 class="hero__title">${esc(hero.headingMain)}<span class="hero__accent">${esc(hero.headingAccent)}</span></h1>
         <p class="hero__lead">${hero.leadLines.map(esc).join('<br />')}</p>
-        <div class="actions">
-          <button class="btn btn--primary" type="button" data-tab="profile">
-            プロフィール ${iconSvg('arrow')}
-          </button>
-          <button class="btn btn--secondary" type="button" data-tab="gadget">ガジェット</button>
-          <button class="btn btn--outlined" type="button" data-tab="links">リンク集</button>
-        </div>
       </div>
-
-      <aside class="counter counter--mega" aria-label="訪問者カウンター">
-        <img src="${esc(hero.counterUrl)}" alt="訪問者カウンター" />
-        <span class="counter__fallback">カウンターを表示できません</span>
-      </aside>
+      <div class="portrait" aria-hidden="true">
+        <img src="${esc(siteData.brand.avatar)}" alt="" />
+        ${iconSvg('spark')}${iconSvg('spark')}
+      </div>
     </section>
 
     <div class="grid grid--3">
       ${quickCards}
     </div>
+    <aside class="counter" aria-label="訪問者カウンター">
+      <img src="${esc(hero.counterUrl)}" alt="訪問者カウンター" />
+    </aside>
   `;
 }
 

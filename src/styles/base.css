@@ -106,37 +106,6 @@ a {
   display: block;
 }
 
-/* Ambient VRChat Background (softened for high legibility) */
-.bg-media,
-.bg-scrim {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-}
-
-.bg-media {
-  z-index: -2;
-  inset: -32px;
-  background-image: url("/images/bg-vrchat.png");
-  background-size: cover;
-  background-position: center 30%;
-  background-repeat: no-repeat;
-  opacity: var(--bg-opacity);
-  filter: blur(var(--bg-blur)) saturate(1.15);
-  transform: scale(1.06);
-  transition: opacity var(--dur-med) var(--ease-out);
-}
-
-.bg-scrim {
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    var(--bg-scrim-top) 0%,
-    var(--bg-scrim-mid) 42%,
-    var(--bg-scrim-bot) 100%
-  );
-}
-
 /* Reduced Motion (OS preference + Manual UD toggle) */
 @media (prefers-reduced-motion: reduce) {
   html {
