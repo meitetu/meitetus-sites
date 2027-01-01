@@ -375,20 +375,35 @@ html[data-theme="dark"] .icon--moon { display: none; }
   position: relative;
   aspect-ratio: 440 / 340;
 }
-.rail-art { position: relative; display: block; width: 100%; }
+.portrait-art { position: relative; display: block; width: 100%; }
 .portrait img {
   position: absolute;
   z-index: 1;
   left: 22%;
-  top: 7%;
+  top: 12%;
   width: 56%;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  clip-path: polygon(0 0,100% 0,100% 80%,0 89%);
 }
-.counter img { margin: 28px auto 0; max-width: min(100%, 210px); max-height: 66px; }
-.counter.is-empty { display: none; }
+.hero__main { grid-row: 1 / 3; }
+.hero .portrait { width: min(100%, 320px); justify-self: center; }
+.counter {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--md-on-surface);
+  font-size: .875rem;
+}
+.counter img { width: min(100%, 284px); height: auto; }
+.counter span, .counter.is-empty img { display: none; }
+.counter.is-empty span { display: block; }
+@media (max-width: 900px) {
+  .hero__main { grid-row: 2; }
+  .hero .portrait { width: min(55%, 180px); }
+  .counter { margin-top: 18px; }
+  .counter img { width: min(100%, 228px); }
+}
 
 .btn {
   position: relative;

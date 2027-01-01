@@ -1,4 +1,4 @@
-import rail from '../rail.svg?raw';
+import portrait from '../portrait.svg?raw';
 import { siteData } from '../data/siteData.js';
 
 function esc(str) {
@@ -40,16 +40,18 @@ function renderHome() {
       </div>
       <div class="portrait" aria-hidden="true">
         <img src="${esc(siteData.brand.avatar)}" alt="" />
-        ${rail}
+        ${portrait}
       </div>
+      <aside class="counter" aria-label="アクセスカウンター">
+        <strong>アクセスカウンター</strong>
+        <img src="${esc(hero.counterUrl)}" width="315" height="100" alt="累計アクセス数" />
+        <span role="status">アクセス数を取得できませんでした</span>
+      </aside>
     </section>
 
     <div class="grid grid--3">
       ${quickCards}
     </div>
-    <aside class="counter" aria-label="訪問者カウンター">
-      <img src="${esc(hero.counterUrl)}" alt="訪問者カウンター" />
-    </aside>
   `;
 }
 

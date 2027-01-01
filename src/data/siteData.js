@@ -17,7 +17,7 @@ export const siteData = {
       'テクノロジーと音ゲーと鉄道が好きです。',
       'いろいろ作ったり壊したりしながら生きてます。'
     ],
-    counterUrl: 'http://counter.linkserver.jp/@meitetu-host',
+    counterUrl: 'https://counter.linkserver.jp/@meitetu-host',
     quickCards: [
       {
         tab: 'profile',
