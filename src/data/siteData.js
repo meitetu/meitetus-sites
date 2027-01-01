@@ -14,7 +14,7 @@ export const siteData = {
     headingMain: 'めいのーど',
     headingAccent: 'です。',
     leadLines: [
-      'テクノロジー＆音ゲー＆鉄道好きのどこかの人間。',
+      'テクノロジーと音ゲーと鉄道が好きです。',
       'いろいろ作ったり壊したりしながら生きてます。'
     ],
     counterUrl: 'http://counter.linkserver.jp/@meitetu-host',
