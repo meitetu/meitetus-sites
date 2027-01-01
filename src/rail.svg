@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" aria-hidden="true" class="rail-art">
+  <defs>
+    <path id="twinkle" d="M0-16Q2-2 14 0Q2 2 0 16Q-2 2-14 0Q-2-2 0-16"/>
+    <g id="cloud" fill="#fff" opacity=".87">
+      <path d="M0 0a18 18 0 0 1 20-16 28 28 0 0 1 54 3A16 16 0 0 1 94 0Z"/>
+      <rect x="34" y="6" width="70" height="4" rx="2"/>
+    </g>
+    <g id="car" stroke="#523351" stroke-width="2.6" stroke-linejoin="round">
+      <rect x="10" y="53" width="139" height="10" rx="5" fill="#523351"/>
+      <rect x="23" width="37" height="9" rx="4" fill="#faf1e8"/>
+      <rect x="99" width="37" height="9" rx="4" fill="#faf1e8"/>
+      <rect y="6" width="159" height="51" rx="9" fill="#fa4768"/>
+      <path d="M2 41H157" stroke="#ffe8ce" stroke-width="5"/>
+      <g fill="#674969">
+        <rect x="8" y="13" width="24" height="21" rx="4"/>
+        <rect x="40" y="14" width="17" height="42" rx="3" fill="#ff8095"/>
+        <rect x="65" y="14" width="34" height="20" rx="4"/>
+        <rect x="107" y="14" width="17" height="42" rx="3" fill="#ff8095"/>
+        <rect x="132" y="14" width="19" height="20" rx="4"/>
+      </g>
+      <path d="M44 19h9v14h-9zM111 19h9v14h-9z" fill="#674969" stroke="none"/>
+      <path d="M12 30l13-13M70 30l12-12M82 30l12-12M137 30l10-11" stroke="#a98daa"/>
+      <circle cx="11" cy="49" r="4" fill="#ffea93" stroke="none"/>
+    </g>
+  </defs>
+  <circle cx="220" cy="165" r="150" fill="var(--md-secondary-container)"/>
+  <circle cx="220" cy="165" r="139" fill="none" stroke="var(--md-secondary)" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="3"/>
+  <use href="#cloud" x="12" y="133"/>
+  <use href="#cloud" x="325" y="91"/>
+  <use href="#cloud" x="301" y="215"/>
+  <g fill="var(--md-primary)">
+    <use href="#twinkle" x="94" y="56"/>
+    <use href="#twinkle" x="379" y="152"/>
+    <use href="#twinkle" x="48" y="223"/>
+    <path d="M55 175v26a8 6 -15 1 1-4-5v-25l23-6v26a8 6 -15 1 1-4-5v-15z"/>
+  </g>
+  <g transform="rotate(-5 220 273)">
+    <path d="M26 299H423" stroke="var(--md-on-surface)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50 308H399" stroke="var(--md-on-surface)" stroke-width="6" stroke-dasharray="12 9"/>
+    <use href="#car" x="58" y="233"/>
+    <use href="#car" transform="translate(382 233) scale(-1 1)"/>
+  </g>
+</svg>

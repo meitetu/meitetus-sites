@@ -64,21 +64,33 @@ export function initInteractions() {
     });
   }
 
-  // ガジェットカテゴリフィルタ
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-gadget-filter]');
-    if (!btn) return;
-    const filter = btn.dataset.gadgetFilter;
-
-    document.querySelectorAll('[data-gadget-filter]').forEach((b) => {
-      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-    });
-
-    document.querySelectorAll('[data-gadget-group]').forEach((group) => {
-      const show = filter === 'all' || group.dataset.gadgetGroup === filter;
-      group.hidden = !show;
-    });
-  });
+  const search = document.querySelector('.finder input');
+  const categories = document.querySelectorAll('[data-gadget-filter]');
+  const normalize = text => text.normalize('NFKC').toLowerCase();
+  function updateGadgets() {
+    const words = normalize(search.value).trim().split(/\s+/);
+    const filter = document.querySelector('[data-gadget-filter][aria-pressed="true"]').dataset.gadgetFilter;
+    let count = 0;
+    for (const group of document.querySelectorAll('[data-gadget-group]')) {
+      const included = filter === 'all' || filter === group.dataset.gadgetGroup;
+      const title = group.querySelector('h3').textContent;
+      let matches = 0;
+      for (const card of group.querySelectorAll('article')) {
+        const text = normalize(title + ' ' + card.textContent);
+        card.hidden = !included || !words.every(word => text.includes(word));
+        if (!card.hidden) matches++;
+      }
+      group.hidden = !matches;
+      count += matches;
+    }
+    document.querySelector('.finder output').textContent = count + ' 件';
+    document.getElementById('empty-results').hidden = count > 0;
+  }
+  search.addEventListener('input', updateGadgets);
+  categories.forEach(button => button.addEventListener('click', () => {
+    categories.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    updateGadgets();
+  }));
 
   // 外部リンク確認ダイアログ（フォーカストラップ＆HTTP警告付き）
   const modal = document.getElementById('extLinkModal');

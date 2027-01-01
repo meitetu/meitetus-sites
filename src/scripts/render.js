@@ -1,3 +1,4 @@
+import rail from '../rail.svg?raw';
 import { siteData } from '../data/siteData.js';
 
 function esc(str) {
@@ -13,7 +14,10 @@ function iconSvg(id, cls = 'icon') {
 }
 
 function renderHome() {
-  const { hero } = siteData;
+  const { hero, profile } = siteData;
+  const socials = profile.socials.map(s =>
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${s.icon === 'x' ? 'X' : esc(s.name)} ${iconSvg('external')}</a>`
+  ).join('');
   const quickCards = hero.quickCards
     .map(
       (c) => `
@@ -32,10 +36,11 @@ function renderHome() {
         <span class="eyebrow">${iconSvg('spark')}${esc(hero.eyebrow)}</span>
         <h1 class="hero__title">${esc(hero.headingMain)}<span class="hero__accent">${esc(hero.headingAccent)}</span></h1>
         <p class="hero__lead">${hero.leadLines.map(esc).join('<br />')}</p>
+        <nav class="socials" aria-label="SNS"> ${socials} </nav>
       </div>
       <div class="portrait" aria-hidden="true">
         <img src="${esc(siteData.brand.avatar)}" alt="" />
-        ${iconSvg('spark')}${iconSvg('spark')}
+        ${rail}
       </div>
     </section>
 
@@ -93,7 +98,7 @@ function renderProfile() {
 
         <article class="card">
           <h3 class="label">SNS・外部プロフィール</h3>
-          <div class="grid grid--2">${socials}</div>
+          <div class="stack">${socials}</div>
         </article>
       </div>
     </div>
@@ -167,10 +172,15 @@ function renderGadgets() {
       </div>
     </header>
 
+    <div class="finder">
+      <input type="search" aria-label="機材を検索" placeholder="機種名・OS・スペックで検索" />
+      <output aria-live="polite">${gadgetGroups.flatMap(g => g.items).length} 件</output>
+    </div>
     <div class="filter-bar" role="group" aria-label="ガジェットのカテゴリ絞り込み">
       ${filterBtns}
     </div>
 
+    <p id="empty-results" hidden>該当する機材がありません。検索語やカテゴリを変えてみてください。</p>
     <div class="stack stack--lg">
       ${groupsHtml}
     </div>
@@ -181,8 +191,8 @@ function renderLinks() {
   const cards = siteData.links
     .map((l) => {
       const badge = l.secure
-        ? `<span class="badge">${iconSvg('external')}外部サイト</span>`
-        : `<span class="badge badge--warning">${iconSvg('warning')}注意: HTTP</span>`;
+        ? `<span class="badge">${iconSvg('external')}</span>`
+        : `<span class="badge badge--warning">${iconSvg('warning')}HTTP 接続</span>`;
 
       return `
         <a class="card card--link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" data-secure="${l.secure ? 'true' : 'false'}">
@@ -191,7 +201,7 @@ function renderLinks() {
             ${badge}
           </div>
           ${l.desc ? `<p class="card__desc">${esc(l.desc)}</p>` : ''}
-          <span class="card__url">${esc(l.url)}</span>
+          <span class="card__url">${esc(l.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span>
         </a>
       `;
     })
